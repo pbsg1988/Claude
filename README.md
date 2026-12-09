@@ -109,6 +109,18 @@ const SEED = {
 | `bodyweight` | reps, plus any added kg | (bodyweight + added kg) × reps |
 | `time` | seconds, plus optional kg (loaded carries) | not counted |
 
+`unilateral: true` marks an exercise as single-leg/side (shown as an **L/R** tag
+wherever it's listed) rather than standard/both-sides-together — this is purely
+informational, a reminder while logging; it doesn't split sets by side. `note`
+is an optional one-line string (equipment or variant, e.g. "Dumbbell or
+barbell") shown under the exercise wherever it's picked or logged.
+
+The exercise library ships organised by movement pattern — **Push, Pull, Squat,
+Hinge, Core** — plus the Lower/Upper/Core starter set and kettlebell-day
+exercises from earlier setup, all left in place so nothing you've logged
+against them is lost. Hide any you don't use via Settings → exercise library →
+Edit → "Hide from pickers".
+
 ## Backing up
 
 Local storage is not a backup. Clearing site data, an aggressive "clean up

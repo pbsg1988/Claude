@@ -481,28 +481,45 @@ dialog .df { padding: 12px 14px; border-top: 1px solid var(--border); display: f
 const SEED = {
   exercises: [
     { name: "Back Squat",            group: "Lower",     type: "weight",     rest: 180 },
-    { name: "Romanian Deadlift",     group: "Lower",     type: "weight",     rest: 150 },
-    { name: "Bulgarian Split Squat", group: "Lower",     type: "weight",     rest: 120 },
+    { name: "Romanian Deadlift",     group: "Lower",     type: "weight",     rest: 150, note: "Dumbbell, barbell or single-leg" },
+    { name: "Bulgarian Split Squat", group: "Lower",     type: "weight",     rest: 120, unilateral: true },
     { name: "Hip Thrust",            group: "Lower",     type: "weight",     rest: 120 },
     { name: "Calf Raise",            group: "Lower",     type: "weight",     rest: 75  },
     { name: "Bench Press",           group: "Upper",     type: "weight",     rest: 180 },
-    { name: "Overhead Press",        group: "Upper",     type: "weight",     rest: 150 },
+    { name: "Overhead Press",        group: "Upper",     type: "weight",     rest: 150, note: "Pike push-up as bodyweight" },
     { name: "Barbell Row",           group: "Upper",     type: "weight",     rest: 150 },
-    { name: "Lat Pulldown",          group: "Upper",     type: "weight",     rest: 105 },
+    { name: "Lat Pulldown",          group: "Upper",     type: "weight",     rest: 105, note: "Band-assisted or cable" },
     { name: "Pull-up",               group: "Upper",     type: "bodyweight", rest: 150 },
     { name: "Dumbbell Curl",         group: "Upper",     type: "weight",     rest: 75  },
-    { name: "Face Pull",             group: "Upper",     type: "weight",     rest: 75  },
-    { name: "Plank",                 group: "Core",      type: "time",       rest: 60  },
-    { name: "Pallof Press",          group: "Core",      type: "weight",     rest: 60  },
+    { name: "Face Pull",             group: "Upper",     type: "weight",     rest: 75,  note: "Band or cable" },
+    { name: "Plank",                 group: "Core",      type: "time",       rest: 60,  note: "Weighted: plate on back" },
+    { name: "Pallof Press",          group: "Core",      type: "weight",     rest: 60,  unilateral: true, note: "Band or cable anti-rotation" },
     { name: "Dead Bug",              group: "Core",      type: "bodyweight", rest: 45  },
     { name: "Farmer Carry",          group: "Core",      type: "time",       rest: 90  },
     /* v2 - kettlebell-based routine ("Day A (revised)" / "Day B") */
     { name: "Bodyweight Squat",              group: "Lower", type: "bodyweight", rest: 90  },
     { name: "KB RDL",                        group: "Lower", type: "weight",     rest: 120 },
-    { name: "Walking Lunge",                 group: "Lower", type: "weight",     rest: 90  },
-    { name: "Push-up",                       group: "Upper", type: "bodyweight", rest: 90  },
-    { name: "Half-Kneeling Single-Arm KB Press", group: "Upper", type: "weight", rest: 120 },
-    { name: "Suitcase Carry",                group: "Core",  type: "time",       rest: 90  }
+    { name: "Walking Lunge",                 group: "Lower", type: "weight",     rest: 90,  unilateral: true, note: "Alternating legs" },
+    { name: "Push-up",                       group: "Upper", type: "bodyweight", rest: 90,  note: "Weighted: plate or pack on back" },
+    { name: "Half-Kneeling Single-Arm KB Press", group: "Upper", type: "weight", rest: 120, unilateral: true },
+    { name: "Suitcase Carry",                group: "Core",  type: "time",       rest: 90,  unilateral: true, note: "Single-side loaded carry" },
+    /* v3 - Push / Pull / Squat / Hinge / Core library (exact-name repeats above are reused, not duplicated) */
+    { name: "Bench or Floor Press",             group: "Push",  type: "weight",     rest: 180, note: "Dumbbell or barbell" },
+    { name: "Dip",                               group: "Push",  type: "bodyweight", rest: 90,  note: "Bench dip or parallel bars" },
+    { name: "Landmine or Incline Press",         group: "Push",  type: "weight",     rest: 120, unilateral: true },
+    { name: "Pull-up or Chin-up",                group: "Pull",  type: "bodyweight", rest: 150, note: "Weighted: belt or dumbbell between feet" },
+    { name: "Bent-over Row",                     group: "Pull",  type: "weight",     rest: 120, note: "Dumbbell, barbell or inverted row" },
+    { name: "Biceps Curl",                       group: "Pull",  type: "weight",     rest: 75,  note: "Dumbbell or towel curl" },
+    { name: "Goblet Squat",                      group: "Squat", type: "weight",     rest: 120, note: "Bodyweight squat as base" },
+    { name: "Back or Front Squat",               group: "Squat", type: "weight",     rest: 180 },
+    { name: "Reverse or Walking Lunge",          group: "Squat", type: "weight",     rest: 90,  unilateral: true },
+    { name: "Step-up",                           group: "Squat", type: "weight",     rest: 90,  unilateral: true },
+    { name: "Deadlift",                          group: "Hinge", type: "weight",     rest: 180, note: "Conventional or trap bar" },
+    { name: "Hip Thrust or Glute Bridge",        group: "Hinge", type: "weight",     rest: 120 },
+    { name: "Kettlebell Swing",                  group: "Hinge", type: "weight",     rest: 90  },
+    { name: "Good Morning",                      group: "Hinge", type: "weight",     rest: 120 },
+    { name: "Hanging Knee or Leg Raise",         group: "Core",  type: "bodyweight", rest: 90  },
+    { name: "Ab Wheel Rollout or Cable Crunch",  group: "Core",  type: "bodyweight", rest: 90,  note: "Or weighted cable crunch" }
   ],
   templates: [
     { name: "Lower A",  exercises: ["Back Squat", "Romanian Deadlift", "Hip Thrust", "Calf Raise", "Plank"] },
@@ -530,7 +547,7 @@ const SEED = {
    already has logged data, without touching sessions or habit history.
    Each entry's exercises/templates are matched and skipped by name, so
    re-running (or a fresh install that already has them via SEED) is a no-op. */
-const SEED_VERSION = 2;
+const SEED_VERSION = 3;
 const MIGRATIONS = [
   {
     version: 2,
@@ -546,8 +563,49 @@ const MIGRATIONS = [
       { name: "Day A (revised)", exercises: ["Bodyweight Squat", "KB RDL", "Suitcase Carry", "Push-up", "Half-Kneeling Single-Arm KB Press"] },
       { name: "Day B",           exercises: ["Walking Lunge", "KB RDL", "Pallof Press", "Dead Bug", "Suitcase Carry"] }
     ]
+  },
+  {
+    version: 3,
+    exercises: [
+      { name: "Bench or Floor Press",             group: "Push",  type: "weight",     rest: 180, note: "Dumbbell or barbell" },
+      { name: "Dip",                               group: "Push",  type: "bodyweight", rest: 90,  note: "Bench dip or parallel bars" },
+      { name: "Landmine or Incline Press",         group: "Push",  type: "weight",     rest: 120, unilateral: true },
+      { name: "Pull-up or Chin-up",                group: "Pull",  type: "bodyweight", rest: 150, note: "Weighted: belt or dumbbell between feet" },
+      { name: "Bent-over Row",                     group: "Pull",  type: "weight",     rest: 120, note: "Dumbbell, barbell or inverted row" },
+      { name: "Biceps Curl",                       group: "Pull",  type: "weight",     rest: 75,  note: "Dumbbell or towel curl" },
+      { name: "Goblet Squat",                      group: "Squat", type: "weight",     rest: 120, note: "Bodyweight squat as base" },
+      { name: "Back or Front Squat",               group: "Squat", type: "weight",     rest: 180 },
+      { name: "Reverse or Walking Lunge",          group: "Squat", type: "weight",     rest: 90,  unilateral: true },
+      { name: "Step-up",                           group: "Squat", type: "weight",     rest: 90,  unilateral: true },
+      { name: "Deadlift",                          group: "Hinge", type: "weight",     rest: 180, note: "Conventional or trap bar" },
+      { name: "Hip Thrust or Glute Bridge",        group: "Hinge", type: "weight",     rest: 120 },
+      { name: "Kettlebell Swing",                  group: "Hinge", type: "weight",     rest: 90  },
+      { name: "Good Morning",                      group: "Hinge", type: "weight",     rest: 120 },
+      { name: "Hanging Knee or Leg Raise",         group: "Core",  type: "bodyweight", rest: 90  },
+      { name: "Ab Wheel Rollout or Cable Crunch",  group: "Core",  type: "bodyweight", rest: 90,  note: "Or weighted cable crunch" }
+    ]
   }
 ];
+
+/* v3 also introduces the `unilateral` and `note` fields on exercises. For a
+   browser upgrading from before v3, these entries backfill both onto any
+   exercise it already has that exactly matches one of these names - since
+   neither field existed until now, there is no prior deliberate value to
+   overwrite. Runs once (guarded by seedVersion < 3), so an exercise the user
+   edits afterwards is never silently reset on a later reload. */
+const KNOWN_META = {
+  "Romanian Deadlift":  { note: "Dumbbell, barbell or single-leg" },
+  "Bulgarian Split Squat": { unilateral: true },
+  "Overhead Press":     { note: "Pike push-up as bodyweight" },
+  "Lat Pulldown":       { note: "Band-assisted or cable" },
+  "Face Pull":          { note: "Band or cable" },
+  "Plank":              { note: "Weighted: plate on back" },
+  "Pallof Press":       { unilateral: true, note: "Band or cable anti-rotation" },
+  "Walking Lunge":      { unilateral: true, note: "Alternating legs" },
+  "Push-up":            { note: "Weighted: plate or pack on back" },
+  "Half-Kneeling Single-Arm KB Press": { unilateral: true },
+  "Suitcase Carry":     { unilateral: true, note: "Single-side loaded carry" }
+};
 
 const STORE_KEY = "strengthLog.v1";
 const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3);
@@ -585,7 +643,8 @@ let S = null;
 
 function freshState() {
   const exercises = SEED.exercises.map((e) => ({
-    id: uid(), name: e.name, group: e.group || "", type: e.type || "weight", rest: e.rest || 120, archived: false
+    id: uid(), name: e.name, group: e.group || "", type: e.type || "weight", rest: e.rest || 120,
+    unilateral: !!e.unilateral, note: e.note || "", archived: false
   }));
   const byName = {};
   exercises.forEach((e) => { byName[e.name] = e.id; });
@@ -618,7 +677,7 @@ function load() {
 
 function migrate(p) {
   p.version = 1;
-  p.exercises = (p.exercises || []).map((e) => ({ type: "weight", rest: 120, group: "", archived: false, ...e }));
+  p.exercises = (p.exercises || []).map((e) => ({ type: "weight", rest: 120, group: "", archived: false, unilateral: false, note: "", ...e }));
   p.templates = p.templates || [];
   p.sessions = (p.sessions || []).map((s) => ({ notes: "", templateId: "", sets: [], ...s }));
   p.habits = (p.habits || []).map((h) => ({ archived: false, ...h }));
@@ -626,10 +685,17 @@ function migrate(p) {
   p.settings = { theme: "auto", defaultRest: 120, bodyweight: 0, sound: true, ...(p.settings || {}) };
   p.ui = { lastTemplate: "", ...(p.ui || {}) };
 
-  p.seedVersion = p.seedVersion || 1;
+  const priorSeedVersion = p.seedVersion || 1;
+  p.seedVersion = priorSeedVersion;
+  if (priorSeedVersion < 3) {
+    Object.keys(KNOWN_META).forEach((name) => {
+      const match = p.exercises.find((x) => x.name === name);
+      if (match) Object.assign(match, KNOWN_META[name]);
+    });
+  }
   MIGRATIONS.filter((m) => m.version > p.seedVersion).sort((a, b) => a.version - b.version).forEach((m) => {
     (m.exercises || []).forEach((e) => {
-      if (!p.exercises.some((x) => x.name === e.name)) p.exercises.push({ id: uid(), archived: false, ...e });
+      if (!p.exercises.some((x) => x.name === e.name)) p.exercises.push({ id: uid(), archived: false, unilateral: false, note: "", ...e });
     });
     const byName = {};
     p.exercises.forEach((e) => { byName[e.name] = e.id; });
@@ -1005,10 +1071,11 @@ function exBlockHTML(sess, exId) {
 
   return '<div class="ex-block" data-ex="' + exId + '">' +
     '<div class="ex-head">' +
-      '<span class="nm">' + esc(ex ? ex.name : exName(exId)) + "</span>" +
+      '<span class="nm">' + esc(ex ? ex.name : exName(exId)) + (ex && ex.unilateral ? ' <span class="pill">L/R</span>' : "") + "</span>" +
       '<span class="meta">' + doneN + "/" + sets.length + (vol ? " · " + kg(vol) + " kg" : "") + "</span>" +
       '<button class="icon" data-a="delex" aria-label="Remove exercise from session">&times;</button>' +
     "</div>" +
+    (ex && ex.note ? '<div class="prev-hint" style="padding-bottom:0">' + esc(ex.note) + "</div>" : "") +
     hint +
     '<div class="set-list">' +
       '<div class="set-head"><span></span><span>' + L.a + "</span><span>" + L.b + "</span><span>&#10003;</span><span></span></div>" +
@@ -1475,8 +1542,10 @@ function pickExercise(onPick) {
   const body = Object.keys(groups).map((g) =>
     '<div class="sec-title" style="margin:10px 0 2px">' + esc(g) + "</div>" +
     groups[g].map((e) => '<button class="pick" data-pick="' + e.id + '">' + esc(e.name) +
+      (e.unilateral ? ' <span class="pill">L/R</span>' : "") +
       '<div class="g">' + esc(e.type === "weight" ? "kg × reps" : e.type === "bodyweight" ? "bodyweight + reps" : "timed hold") +
-      " · rest " + (e.rest || S.settings.defaultRest) + "s</div></button>").join("")
+      " · rest " + (e.rest || S.settings.defaultRest) + "s" + (e.unilateral ? " · single-leg/side" : "") + "</div>" +
+      (e.note ? '<div class="g">' + esc(e.note) + "</div>" : "") + "</button>").join("")
   ).join("") || '<p class="empty">No exercises yet. Add one in Settings.</p>';
   openDlg("Add exercise", body);
   $("#dlgBody").onclick = (e) => {
@@ -1496,9 +1565,11 @@ function renderSettings() {
 
   $("#exLib").innerHTML = S.exercises.length ? '<div class="scroll-x"><table class="tbl"><tbody>' +
     S.exercises.map((e) => '<tr data-exl="' + e.id + '"' + (e.archived ? ' style="opacity:.5"' : "") + '><td class="nm">' + esc(e.name) +
+      (e.unilateral ? ' <span class="pill">L/R</span>' : "") +
       '<div style="font-size:11.5px;color:var(--text-muted)">' + esc(e.group || "—") + " · " +
       esc(e.type === "weight" ? "kg × reps" : e.type === "bodyweight" ? "BW + reps" : "timed") + " · " + (e.rest || 0) + "s rest" +
-      (e.archived ? " · hidden" : "") + "</div></td>" +
+      (e.archived ? " · hidden" : "") + "</div>" +
+      (e.note ? '<div style="font-size:11.5px;color:var(--text-muted)">' + esc(e.note) + "</div>" : "") + "</td>" +
       '<td style="width:96px;text-align:right"><button class="mini ghost" data-a="editEx">Edit</button></td></tr>').join("") +
     "</tbody></table></div>" : '<p class="empty">No exercises.</p>';
 
@@ -1529,16 +1600,21 @@ function applyTheme() {
 /* --- exercise editor --- */
 function editExercise(ex) {
   const isNew = !ex;
-  ex = ex || { id: "", name: "", group: "", type: "weight", rest: S.settings.defaultRest, archived: false };
+  ex = ex || { id: "", name: "", group: "", type: "weight", rest: S.settings.defaultRest, unilateral: false, note: "", archived: false };
   openDlg(isNew ? "New exercise" : "Edit exercise",
     '<label class="fld">Name<input id="eName" value="' + esc(ex.name) + '" placeholder="e.g. Trap Bar Deadlift"></label>' +
-    '<label class="fld" style="margin-top:10px">Group<input id="eGroup" value="' + esc(ex.group) + '" placeholder="Lower / Upper / Core"></label>' +
+    '<label class="fld" style="margin-top:10px">Group<input id="eGroup" value="' + esc(ex.group) + '" placeholder="Push / Pull / Squat / Hinge / Core"></label>' +
     '<label class="fld" style="margin-top:10px">Logged as<select id="eType">' +
       '<option value="weight"' + (ex.type === "weight" ? " selected" : "") + '>Weight in kg × reps</option>' +
       '<option value="bodyweight"' + (ex.type === "bodyweight" ? " selected" : "") + '>Bodyweight reps (+ added kg)</option>' +
       '<option value="time"' + (ex.type === "time" ? " selected" : "") + '>Timed hold in seconds</option>' +
     "</select></label>" +
+    '<label class="fld" style="margin-top:10px">Movement<select id="eUni">' +
+      '<option value="false"' + (!ex.unilateral ? " selected" : "") + '>Standard (both sides together)</option>' +
+      '<option value="true"' + (ex.unilateral ? " selected" : "") + '>Single-leg / side (unilateral)</option>' +
+    "</select></label>" +
     '<label class="fld" style="margin-top:10px">Default rest (seconds)<input type="number" id="eRest" min="0" max="900" step="5" value="' + num(ex.rest) + '"></label>' +
+    '<label class="fld" style="margin-top:10px">Note (optional)<input id="eNote" value="' + esc(ex.note) + '" placeholder="e.g. Dumbbell or barbell"></label>' +
     (isNew ? "" : '<label class="row" style="gap:8px;margin-top:14px;font-size:14px;color:var(--text-secondary)"><input type="checkbox" id="eArch" ' +
       (ex.archived ? "checked" : "") + ' style="min-height:auto;width:20px;height:20px">Hide from pickers (keeps history)</label>'),
     '<button class="ghost" data-a="close">Cancel</button><span style="flex:1"></span>' +
@@ -1548,7 +1624,10 @@ function editExercise(ex) {
   $("#eSave").onclick = () => {
     const name = $("#eName").value.trim();
     if (!name) { alert("Give the exercise a name."); return; }
-    const payload = { name, group: $("#eGroup").value.trim(), type: $("#eType").value, rest: clamp(num($("#eRest").value), 0, 900) };
+    const payload = {
+      name, group: $("#eGroup").value.trim(), type: $("#eType").value, rest: clamp(num($("#eRest").value), 0, 900),
+      unilateral: $("#eUni").value === "true", note: $("#eNote").value.trim()
+    };
     if (isNew) S.exercises.push({ id: uid(), archived: false, ...payload });
     else Object.assign(ex, payload, { archived: $("#eArch") ? $("#eArch").checked : false });
     save(); closeDlg(); renderAll();
@@ -1661,14 +1740,14 @@ $("#btnExport").addEventListener("click", () => {
 });
 $("#btnExportCsv").addEventListener("click", () => {
   const q = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
-  const rows = [["date", "workout", "exercise", "group", "type", "set", "kg", "reps", "seconds", "completed", "est_1rm_kg", "volume_kg", "notes"]];
+  const rows = [["date", "workout", "exercise", "group", "type", "unilateral", "set", "kg", "reps", "seconds", "completed", "est_1rm_kg", "volume_kg", "notes"]];
   sortedSessions().forEach((s) => {
     const tpl = S.templates.find((t) => t.id === s.templateId);
     const counters = {};
     s.sets.forEach((st) => {
       const ex = exById(st.exerciseId);
       counters[st.exerciseId] = (counters[st.exerciseId] || 0) + 1;
-      rows.push([s.date, tpl ? tpl.name : "", exName(st.exerciseId), ex ? ex.group : "", ex ? ex.type : "",
+      rows.push([s.date, tpl ? tpl.name : "", exName(st.exerciseId), ex ? ex.group : "", ex ? ex.type : "", ex && ex.unilateral ? "yes" : "no",
         counters[st.exerciseId], num(st.weight), num(st.reps), num(st.secs), st.done ? 1 : 0,
         ex && ex.type === "time" ? "" : Math.round(e1rm(num(st.weight), num(st.reps)) * 10) / 10,
         Math.round(setVolume(st, ex) * 10) / 10, s.notes || ""]);
